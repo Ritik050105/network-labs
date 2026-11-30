@@ -10,6 +10,13 @@ What I tested, with the command or action and the result I observed in Packet Tr
 | Trunk to the router | `show interfaces trunk` on SW1 | Fa0/3 and Gig0/1 trunking, VLANs 1, 10 and 20 active |
 | Switch learns the router | `show mac address-table` on SW1 | R1's MAC learned on Fa0/3 in VLANs 1, 10 and 20 |
 
+### Stage A drills (break it, then fix it)
+
+| Drill | What I did | Result |
+| --- | --- | --- |
+| Native VLAN mismatch | set `switchport trunk native vlan 99` on SW2 Gi0/1 so the two ends of the trunk disagree, then restored it with `no switchport trunk native vlan` | completed and restored; SW2 `show interfaces trunk` shows native VLAN 1 on Gig0/1 again |
+| Wrong VLAN on an access port | moved SW1 Fa0/1 (PC1) into VLAN 20, tested connectivity, found it with `show vlan brief`, then put it back in VLAN 10 | completed and restored; SW1 `show vlan brief` lists Fa0/1 in VLAN 10 (SALES) |
+
 **Fault found:** R1 was cabled to SW1 Fa0/3, an access port in VLAN 1, so VLAN 10 and 20 traffic never reached it. Diagnosed with `show cdp neighbors` and `show interfaces status`; fixed with `switchport mode trunk` on Fa0/3.
 
 **Fault found:** the PCs' addresses were set on a wireless or Bluetooth interface, not FastEthernet0 (`ipconfig` showed 0.0.0.0 on FastEthernet0). Fixed by configuring FastEthernet0.

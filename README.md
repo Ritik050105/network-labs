@@ -7,7 +7,13 @@ The labs follow the CCNA 200-301 fundamentals: VLANs and trunking, inter-VLAN ro
 
 ## The network
 
-![topology](topology.png)
+The lab as it appears in Cisco Packet Tracer, with every link up:
+
+![topology in Packet Tracer](topology-packet-tracer.png)
+
+A labelled diagram with ports, VLANs and subnets:
+
+![topology diagram](topology.png)
 
 - **R1** is the branch router. It routes between two VLANs on a trunk (router on a stick), runs DHCP, NAT and an ACL.
 - **R2** and **R3** form a small core. R3 hosts a LAN with PC5.
@@ -54,6 +60,8 @@ configs/before/     R1 before hardening, for the audit comparison
 packet-tracer/      network-final.pkt, open with Cisco Packet Tracer
 addressing.md       addressing plan, ports and cabling
 tests.md            what I tested, the commands, and the results
+topology-packet-tracer.png   screenshot from Packet Tracer
+topology.png        labelled diagram
 ```
 
 The lab password used in the configs was a throwaway used only in the simulation, and the hashes are removed here.
